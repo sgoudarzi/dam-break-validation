@@ -1,8 +1,0 @@
-/*--------------------------------*- C++ -*----------------------------------*/
-FoamFile { version 2.0; format ascii; class dictionary; object turbulenceProperties; }
-// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
-// Laminar to match the canonical K&O / Ubbink validation chain. Gravity-
-// inertia dominated; turbulence adds little to front kinematics. A k-omegaSST
-// sensitivity run can be reported as a robustness check (see notes).
-simulationType  laminar;
-// ************************************************************************* //
