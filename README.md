@@ -1,5 +1,7 @@
 # Dam Break with Downstream Obstacle — VoF Validation & Grid-Convergence Study
 
+*Validated OpenFOAM free-surface CFD for hydraulic engineering — dam-break impact loading, instrumented and grid-converged.*
+
 A two-phase CFD validation study of the classic dam-break-over-an-obstacle
 problem in OpenFOAM (`interFoam`), built around the Koshizuka & Oka (1996)
 benchmark geometry. The focus is not just running the case but *interrogating*
@@ -50,6 +52,37 @@ sitting downstream — the canonical Koshizuka & Oka configuration.
 - **Instrumentation (function objects):** integrated force on the obstacle,
   pressure probes on the upstream face, and a floor-line `alpha.water` sample for
   surge-front tracking
+
+### Geometry
+
+![Geometry](geometry.png)
+
+All lengths scale with the water-column width `L = 0.146 m`. The domain is 2D
+(one cell thick in z, `empty` front/back patches).
+
+| Feature | Dimension |
+|---|---|
+| Domain (tank) | 4L × 4L = 0.584 × 0.584 m |
+| Water column | L × 2L = 0.1461 × 0.292 m, against the left wall |
+| Obstacle | 24 mm wide × 48 mm tall, upstream face at x = 2L |
+| Boundaries | `leftWall`, `rightWall`, `lowerWall`, `obstacle` (walls); `atmosphere` (open top) |
+
+### Mesh
+
+![Mesh](mesh.png)
+
+Structured `blockMesh` — uniform hexahedral cells, no grading. The initial water
+column (blue) and the obstacle (grey) are overlaid for reference; the obstacle is
+a resolved gap in the block topology (not an immersed body), so its faces are true
+mesh boundaries that carry the `obstacle` patch. The grid-convergence study uses
+four self-consistent refinement levels at a constant ~1.5× ratio:
+
+| level | cells | cell size h [m] |
+|---|---|---|
+| coarse   |  6 063 | 0.0075 |
+| medium   | 13 639 | 0.0050 |
+| fine     | 30 680 | 0.0033 |
+| veryfine | 69 419 | 0.0022 |
 
 ## Validation metrics
 
