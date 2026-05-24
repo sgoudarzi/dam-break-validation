@@ -1,0 +1,78 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2512                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    arch        "LSB;label=32;scalar=64";
+    class       dictionary;
+    location    "0.39/uniform/functionObjects";
+    object      functionObjectProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+cdf7e925f5746741c316f5fbcf39ad0dfca90775
+{
+    obstacleForces
+    {
+        vector
+        {
+            pressureForce   ( 0.430711 -0.0928913 0 );
+            viscousForce    ( 2.76309e-05 1.11809e-05 0 );
+            internalForce   ( 0 0 0 );
+            pressureMoment  ( -8.05704e-20 -5.47594e-19 -0.0102488 );
+            viscousMoment   ( -3.47385e-24 -3.90195e-23 -1.22758e-06 );
+            internalMoment  ( 0 0 0 );
+        }
+    }
+    pressureProbes
+    {
+        scalar
+        {
+            average(p)      938.0484890016219;
+            min(p)          784.4745247720641;
+            max(p)          1080.559796832782;
+            average(p_rgh)  1122.968275655759;
+            min(p_rgh)      1092.505683407743;
+            max(p_rgh)      1154.341535327509;
+        }
+        label
+        {
+            size(p)         4;
+            size(p_rgh)     4;
+        }
+    }
+    frontTracking
+    {
+        scalar
+        {
+            average(floorLine,alpha.water) 0.5179430360096692;
+            min(floorLine,alpha.water) 8.253205227036919e-42;
+            max(floorLine,alpha.water) 1.000000092650766;
+            average(alpha.water) 0.5179430360096692;
+            min(alpha.water) 8.253205227036919e-42;
+            max(alpha.water) 1.000000092650766;
+        }
+        label
+        {
+            size(floorLine,alpha.water) 384;
+            size(alpha.water) 384;
+        }
+    }
+}
+
+frontTracking
+{
+    alpha.water
+    {
+        file            "<case>/postProcessing/frontTracking/0.39/floorLine_alpha.water.xy";
+    }
+}
+
+
+// ************************************************************************* //

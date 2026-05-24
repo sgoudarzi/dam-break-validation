@@ -1,0 +1,4 @@
+# T_star , Z_over_L   <-- PLACEHOLDER TEMPLATE: replace with digitized K&O 1996 data
+# T_star = t*sqrt(2g/L), Z_over_L = x_front/L, L=0.146 m
+# Anchor: at t=0 the leading edge sits at the column's right edge (x=L -> Z=1).
+0.0 , 1.0

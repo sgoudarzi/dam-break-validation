@@ -1,0 +1,102 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2512                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _bd2b6720-20260127 OPENFOAM=2512 version=2512
+Arch   : "LSB;label=32;scalar=64"
+Exec   : blockMesh
+Date   : May 24 2026
+Time   : 03:28:28
+Host   : sahar-G1-Pro
+PID    : 26843
+I/O    : uncollated
+Case   : /home/sahar/Downloads/damBreakKO_mesh/study_veryfine
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Creating block mesh from "system/blockMeshDict"
+Creating block edges
+No non-planar block faces defined
+Creating topology blocks
+
+Creating topology patches - from boundary section
+
+Creating block mesh topology - scaling/transform applied later
+--> FOAM Warning : 
+    From Foam::polyMesh::polyMesh(const Foam::IOobject&, Foam::pointField&&, const Foam::cellShapeList&, const Foam::faceListList&, const Foam::wordList&, const Foam::PtrList<Foam::dictionary>&, const Foam::word&, const Foam::word&, bool)
+    in file meshes/polyMesh/polyMeshFromShapeMesh.C at line 905
+    Found 10 undefined faces in mesh; adding to default patch defaultFaces
+
+Check topology
+
+	Basic statistics
+		Number of internal faces : 4
+		Number of boundary faces : 22
+		Number of defined boundary faces : 22
+		Number of undefined boundary faces : 0
+	Checking patch -> block consistency
+
+Creating block offsets
+Creating merge list (topological search)...
+
+Creating polyMesh from blockMesh
+Creating patches
+Creating cells
+Creating points with scale (0.146 0.146 0.146)
+    Block 0 cell size :
+        i : 0.00222901 .. 0.00222901
+        j : 0.00208691 .. 0.00208691
+        k : 0.0146 .. 0.0146
+
+    Block 1 cell size :
+        i : 0.00219673 .. 0.00219673
+        j : 0.00208691 .. 0.00208691
+        k : 0.0146 .. 0.0146
+
+    Block 2 cell size :
+        i : 0.00222901 .. 0.00222901
+        j : 0.00223334 .. 0.00223334
+        k : 0.0146 .. 0.0146
+
+    Block 3 cell size :
+        i : 0.00199996 .. 0.00199996
+        j : 0.00223334 .. 0.00223334
+        k : 0.0146 .. 0.0146
+
+    Block 4 cell size :
+        i : 0.00219673 .. 0.00219673
+        j : 0.00223334 .. 0.00223334
+        k : 0.0146 .. 0.0146
+
+No patch pairs to merge
+
+Writing polyMesh with 0 cellZones
+----------------
+Mesh Information
+----------------
+  boundingBox: (0 0 0) (0.584 0.584 0.0146)
+  nPoints: 139942
+  nCells: 69419
+  nFaces: 278227
+  nInternalFaces: 138287
+----------------
+Patches
+----------------
+  patch 0 (start: 138287 size: 263) name: leftWall
+  patch 1 (start: 138550 size: 263) name: rightWall
+  patch 2 (start: 138813 size: 253) name: lowerWall
+  patch 3 (start: 139066 size: 58) name: obstacle
+  patch 4 (start: 139124 size: 265) name: atmosphere
+  patch 5 (start: 139389 size: 138838) name: defaultFaces
+
+End
+

@@ -1,0 +1,250 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2512                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _bd2b6720-20260127 OPENFOAM=2512 version=2512
+Arch   : "LSB;label=32;scalar=64"
+Exec   : decomposePar
+Date   : May 24 2026
+Time   : 03:28:29
+Host   : sahar-G1-Pro
+PID    : 26849
+I/O    : uncollated
+Case   : /home/sahar/Downloads/damBreakKO_mesh/study_veryfine
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+
+
+Decomposing mesh
+
+Create mesh
+
+Calculating distribution of cells
+Decomposition method scotch [16] (region region0)
+
+Finished decomposition in 0.06 s
+
+Calculating original mesh data
+
+Distributing cells to processors
+
+Distributing faces to processors
+
+Distributing points to processors
+
+Constructing processor meshes
+
+Processor 0
+    Number of cells = 4360
+    Number of points = 9012
+    Number of faces shared with processor 1 = 58
+    Number of faces shared with processor 3 = 58
+    Number of faces shared with processor 5 = 80
+    Number of faces shared with processor 6 = 8
+    Number of faces shared with processor 9 = 64
+    Number of faces shared with processor 15 = 22
+    Number of processor patches = 6
+    Number of processor faces = 290
+    Number of boundary faces = 8720
+
+Processor 1
+    Number of cells = 4304
+    Number of points = 8882
+    Number of faces shared with processor 0 = 58
+    Number of faces shared with processor 3 = 79
+    Number of faces shared with processor 8 = 72
+    Number of faces shared with processor 9 = 10
+    Number of processor patches = 4
+    Number of processor faces = 219
+    Number of boundary faces = 8661
+
+Processor 2
+    Number of cells = 4370
+    Number of points = 9088
+    Number of faces shared with processor 3 = 154
+    Number of faces shared with processor 6 = 31
+    Number of processor patches = 2
+    Number of processor faces = 185
+    Number of boundary faces = 8901
+
+Processor 3
+    Number of cells = 4338
+    Number of points = 9040
+    Number of faces shared with processor 0 = 58
+    Number of faces shared with processor 1 = 79
+    Number of faces shared with processor 2 = 154
+    Number of faces shared with processor 6 = 33
+    Number of processor patches = 4
+    Number of processor faces = 324
+    Number of boundary faces = 8714
+
+Processor 4
+    Number of cells = 4344
+    Number of points = 8974
+    Number of faces shared with processor 5 = 81
+    Number of faces shared with processor 6 = 14
+    Number of faces shared with processor 7 = 48
+    Number of faces shared with processor 14 = 48
+    Number of processor patches = 4
+    Number of processor faces = 191
+    Number of boundary faces = 8781
+
+Processor 5
+    Number of cells = 4381
+    Number of points = 9048
+    Number of faces shared with processor 0 = 80
+    Number of faces shared with processor 4 = 81
+    Number of faces shared with processor 6 = 74
+    Number of faces shared with processor 14 = 8
+    Number of faces shared with processor 15 = 41
+    Number of processor patches = 5
+    Number of processor faces = 284
+    Number of boundary faces = 8762
+
+Processor 6
+    Number of cells = 4299
+    Number of points = 8922
+    Number of faces shared with processor 0 = 8
+    Number of faces shared with processor 2 = 31
+    Number of faces shared with processor 3 = 33
+    Number of faces shared with processor 4 = 14
+    Number of faces shared with processor 5 = 74
+    Number of faces shared with processor 7 = 120
+    Number of processor patches = 6
+    Number of processor faces = 280
+    Number of boundary faces = 8640
+
+Processor 7
+    Number of cells = 4377
+    Number of points = 9082
+    Number of faces shared with processor 4 = 48
+    Number of faces shared with processor 6 = 120
+    Number of processor patches = 2
+    Number of processor faces = 168
+    Number of boundary faces = 8912
+
+Processor 8
+    Number of cells = 4295
+    Number of points = 8884
+    Number of faces shared with processor 1 = 72
+    Number of faces shared with processor 9 = 98
+    Number of faces shared with processor 11 = 44
+    Number of processor patches = 3
+    Number of processor faces = 214
+    Number of boundary faces = 8668
+
+Processor 9
+    Number of cells = 4326
+    Number of points = 8960
+    Number of faces shared with processor 0 = 64
+    Number of faces shared with processor 1 = 10
+    Number of faces shared with processor 8 = 98
+    Number of faces shared with processor 10 = 60
+    Number of faces shared with processor 11 = 22
+    Number of faces shared with processor 15 = 52
+    Number of processor patches = 6
+    Number of processor faces = 306
+    Number of boundary faces = 8652
+
+Processor 10
+    Number of cells = 4320
+    Number of points = 8906
+    Number of faces shared with processor 9 = 60
+    Number of faces shared with processor 11 = 72
+    Number of faces shared with processor 12 = 63
+    Number of faces shared with processor 15 = 9
+    Number of processor patches = 4
+    Number of processor faces = 204
+    Number of boundary faces = 8700
+
+Processor 11
+    Number of cells = 4317
+    Number of points = 8904
+    Number of faces shared with processor 8 = 44
+    Number of faces shared with processor 9 = 22
+    Number of faces shared with processor 10 = 72
+    Number of processor patches = 3
+    Number of processor faces = 138
+    Number of boundary faces = 8764
+
+Processor 12
+    Number of cells = 4345
+    Number of points = 8958
+    Number of faces shared with processor 10 = 63
+    Number of faces shared with processor 13 = 65
+    Number of faces shared with processor 15 = 68
+    Number of processor patches = 3
+    Number of processor faces = 196
+    Number of boundary faces = 8760
+
+Processor 13
+    Number of cells = 4364
+    Number of points = 9018
+    Number of faces shared with processor 12 = 65
+    Number of faces shared with processor 14 = 79
+    Number of faces shared with processor 15 = 13
+    Number of processor patches = 3
+    Number of processor faces = 157
+    Number of boundary faces = 8859
+
+Processor 14
+    Number of cells = 4341
+    Number of points = 8984
+    Number of faces shared with processor 4 = 48
+    Number of faces shared with processor 5 = 8
+    Number of faces shared with processor 13 = 79
+    Number of faces shared with processor 15 = 77
+    Number of processor patches = 4
+    Number of processor faces = 212
+    Number of boundary faces = 8770
+
+Processor 15
+    Number of cells = 4338
+    Number of points = 8960
+    Number of faces shared with processor 0 = 22
+    Number of faces shared with processor 5 = 41
+    Number of faces shared with processor 9 = 52
+    Number of faces shared with processor 10 = 9
+    Number of faces shared with processor 12 = 68
+    Number of faces shared with processor 13 = 13
+    Number of faces shared with processor 14 = 77
+    Number of processor patches = 7
+    Number of processor faces = 282
+    Number of boundary faces = 8676
+
+Number of processor faces = 1825
+Max number of cells = 4381 (0.975237% above average 4338.69)
+Max number of processor patches = 7 (69.697% above average 4.125)
+Max number of faces between processors = 324 (42.0274% above average 228.125)
+
+Time = 0
+
+Processor 0: field transfer
+Processor 1: field transfer
+Processor 2: field transfer
+Processor 3: field transfer
+Processor 4: field transfer
+Processor 5: field transfer
+Processor 6: field transfer
+Processor 7: field transfer
+Processor 8: field transfer
+Processor 9: field transfer
+Processor 10: field transfer
+Processor 11: field transfer
+Processor 12: field transfer
+Processor 13: field transfer
+Processor 14: field transfer
+Processor 15: field transfer
+
+End
+

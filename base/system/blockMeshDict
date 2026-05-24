@@ -1,0 +1,95 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+|  OpenFOAM: The Open Source CFD Toolbox          Version: v2512              |
+|  Dam break with downstream obstacle - Koshizuka & Oka (1996) geometry       |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+scale   0.146;     // L = column width = 0.146 m  (all coords in units of L)
+
+// Tank 4L x 4L x ~0.1L (one cell thick -> quasi-2D, empty front/back).
+// Obstacle = the un-meshed block x:[2,2.16438] y:[0,0.32876]
+//          = 24 mm wide x 48 mm tall, sitting on the floor.
+vertices
+(
+    (0        0        0)     //  0
+    (2        0        0)     //  1
+    (2.16438  0        0)     //  2
+    (4        0        0)     //  3
+    (0        0.32876  0)     //  4
+    (2        0.32876  0)     //  5
+    (2.16438  0.32876  0)     //  6
+    (4        0.32876  0)     //  7
+    (0        4        0)     //  8
+    (2        4        0)     //  9
+    (2.16438  4        0)     // 10
+    (4        4        0)     // 11
+    (0        0        0.1)   // 12
+    (2        0        0.1)   // 13
+    (2.16438  0        0.1)   // 14
+    (4        0        0.1)   // 15
+    (0        0.32876  0.1)   // 16
+    (2        0.32876  0.1)   // 17
+    (2.16438  0.32876  0.1)   // 18
+    (4        0.32876  0.1)   // 19
+    (0        4        0.1)   // 20
+    (2        4        0.1)   // 21
+    (2.16438  4        0.1)   // 22
+    (4        4        0.1)   // 23
+);
+
+// cell counts give ~5 mm cells (2.5x the tutorial); shared edges kept consistent
+blocks
+(
+    hex (0 1 5 4 12 13 17 16)   (58 10  1) simpleGrading (1 1 1)  // lower-left
+    hex (2 3 7 6 14 15 19 18)   (54 10  1) simpleGrading (1 1 1)  // lower-right
+    hex (4 5 9 8 16 17 21 20)   (58 107 1) simpleGrading (1 1 1)  // upper-left
+    hex (5 6 10 9 17 18 22 21)  (5  107 1) simpleGrading (1 1 1)  // upper-mid
+    hex (6 7 11 10 18 19 23 22) (54 107 1) simpleGrading (1 1 1)  // upper-right
+);
+
+edges ();
+
+boundary
+(
+    leftWall
+    {
+        type wall;
+        faces ( (0 12 16 4) (4 16 20 8) );
+    }
+    rightWall
+    {
+        type wall;
+        faces ( (7 19 15 3) (11 23 19 7) );
+    }
+    lowerWall
+    {
+        type wall;
+        faces ( (0 1 13 12) (2 3 15 14) );     // floor, either side of obstacle
+    }
+    obstacle
+    {
+        type wall;
+        faces
+        (
+            (1 5 17 13)     // upstream (left) face
+            (5 6 18 17)     // top face
+            (2 14 18 6)     // downstream (right) face
+        );
+    }
+    atmosphere
+    {
+        type patch;
+        faces ( (8 20 21 9) (9 21 22 10) (10 22 23 11) );
+    }
+);
+
+mergePatchPairs ();
+
+// ************************************************************************* //
